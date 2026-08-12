@@ -16,7 +16,14 @@ export function getPgPool(): Pool {
   if (!connectionString) throw new BackendUnavailableError("PostgreSQL DATABASE_URL");
 
   const sslMode = (process.env.DATABASE_SSL_MODE ?? "prefer").toLowerCase();
-  const ssl = sslMode === "disable" ? false : sslMode === "require" ? { rejectUnauthorized: true } : undefined;
+  const ssl =
+    sslMode === "disable"
+      ? false
+      : sslMode === "require"
+        ? { rejectUnauthorized: false }
+        : sslMode === "verify-ca" || sslMode === "verify-full"
+          ? { rejectUnauthorized: true }
+          : undefined;
 
   pool = new Pool({
     connectionString,
