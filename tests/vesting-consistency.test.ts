@@ -1,0 +1,2 @@
+import assert from"node:assert/strict";import test from"node:test";import{buildCreatorVestingSchedule,getVestingSnapshot}from"../src/domain/vesting";
+test("creator allocation uses 20 percent immediate and 80 percent over 60 days",()=>{const s=buildCreatorVestingSchedule(1000,0);assert.equal(s.immediateUnlockTokens,200);assert.equal(s.vestedTokens,800);assert.equal(s.durationDays,60);assert.equal(getVestingSnapshot(s,30*86400000).vestedSoFarTokens,400);});

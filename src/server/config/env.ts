@@ -1,0 +1,22 @@
+import type { BackendCapabilitySnapshot } from "@/contracts/api";
+function configured(name:string):boolean{return Boolean(process.env[name]?.trim());}
+function url(name:string,required=false):string|undefined{const value=process.env[name]?.trim();if(!value){if(required)throw new Error(`${name} is required.`);return undefined;}try{new URL(value);return value;}catch{throw new Error(`${name} must be a valid URL.`);}}
+function positiveInt(name:string,fallback:number):number{const value=process.env[name];if(!value)return fallback;const n=Number(value);if(!Number.isInteger(n)||n<=0)throw new Error(`${name} must be a positive integer.`);return n;}
+export interface ServerIntegrationConfig{databaseUrl?:string;indexerBaseUrl?:string;realtimeUrl?:string;oracleBaseUrl?:string;storageEndpoint?:string;storageBucket?:string;authDomain?:string;authUri?:string;databasePoolMax:number;}
+export function getServerIntegrationConfig():ServerIntegrationConfig{return{databaseUrl:process.env.DATABASE_URL,indexerBaseUrl:process.env.RPILL_INDEXER_BASE_URL,realtimeUrl:process.env.RPILL_REALTIME_URL,oracleBaseUrl:process.env.RPILL_ORACLE_BASE_URL,storageEndpoint:process.env.RPILL_STORAGE_ENDPOINT,storageBucket:process.env.RPILL_STORAGE_BUCKET,authDomain:process.env.RPILL_AUTH_DOMAIN,authUri:process.env.RPILL_AUTH_URI,databasePoolMax:positiveInt("DATABASE_POOL_MAX",10)};}
+export function validateServerEnvironment(options:{production?:boolean}={}):ServerIntegrationConfig{
+  const production=options.production??process.env.NODE_ENV==="production";
+  if(production&&!configured("DATABASE_URL"))throw new Error("DATABASE_URL is required in production.");
+  if(production&&!configured("RPILL_ALLOWED_ORIGINS"))throw new Error("RPILL_ALLOWED_ORIGINS is required in production.");
+  if(production&&!configured("RPILL_AUTH_DOMAIN"))throw new Error("RPILL_AUTH_DOMAIN is required in production.");
+  if(production&&!configured("RPILL_AUTH_URI"))throw new Error("RPILL_AUTH_URI is required in production.");
+  if(configured("DATABASE_URL")){const v=process.env.DATABASE_URL!;if(!/^postgres(ql)?:\/\//i.test(v))throw new Error("DATABASE_URL must use postgres:// or postgresql://.");}
+  if(configured("RPILL_INDEXER_BASE_URL"))url("RPILL_INDEXER_BASE_URL");if(configured("RPILL_REALTIME_URL"))url("RPILL_REALTIME_URL");if(configured("RPILL_ORACLE_BASE_URL"))url("RPILL_ORACLE_BASE_URL");if(configured("RPILL_STORAGE_ENDPOINT"))url("RPILL_STORAGE_ENDPOINT");
+  if(production&&process.env.RPILL_LOCAL_STORAGE_DIR)throw new Error("RPILL_LOCAL_STORAGE_DIR is development-only and cannot be used as production object storage.");
+  const storageParts=["RPILL_STORAGE_ENDPOINT","RPILL_STORAGE_BUCKET","RPILL_STORAGE_REGION","RPILL_STORAGE_ACCESS_KEY_ID","RPILL_STORAGE_SECRET_ACCESS_KEY"];const storageConfigured=storageParts.filter(configured).length;if(storageConfigured>0&&storageConfigured<storageParts.length)throw new Error("Production object storage requires endpoint, bucket, region, access key ID and secret access key together.");
+  if(configured("RPILL_REALTIME_WEBHOOK_URL"))url("RPILL_REALTIME_WEBHOOK_URL");
+  if(configured("RPILL_REALTIME_WEBHOOK_URL")!==configured("RPILL_REALTIME_WEBHOOK_SECRET"))throw new Error("Realtime webhook URL and secret must be configured together.");
+  return getServerIntegrationConfig();
+}
+export function getBackendCapabilitySnapshot():BackendCapabilitySnapshot{return{database:configured("DATABASE_URL"),indexer:configured("RPILL_INDEXER_ADAPTER_MODULE")||configured("RPILL_INDEXER_WATCH_CONFIG_JSON"),realtime:configured("RPILL_REALTIME_WEBHOOK_URL")&&configured("RPILL_REALTIME_WEBHOOK_SECRET"),priceOracle:configured("RPILL_ORACLE_BASE_URL"),socialVerification:configured("RPILL_SOCIAL_VERIFICATION_MODULE"),objectStorage:(configured("RPILL_STORAGE_ENDPOINT")&&configured("RPILL_STORAGE_BUCKET")&&configured("RPILL_STORAGE_REGION")&&configured("RPILL_STORAGE_ACCESS_KEY_ID")&&configured("RPILL_STORAGE_SECRET_ACCESS_KEY"))||configured("RPILL_LOCAL_STORAGE_DIR"),adminAuthorization:configured("DATABASE_URL"),tokenFactory:configured("RPILL_CONTRACT_EXECUTION_MODULE"),bondingCurve:configured("RPILL_CONTRACT_EXECUTION_MODULE"),dexExecution:configured("RPILL_CONTRACT_EXECUTION_MODULE"),claimsSettlement:configured("RPILL_CONTRACT_EXECUTION_MODULE")};}
+export function assertServerOnly():void{if(typeof window!=="undefined")throw new Error("Rpill server configuration must not be imported into a browser bundle.");}

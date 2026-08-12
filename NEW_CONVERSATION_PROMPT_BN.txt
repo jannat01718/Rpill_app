@@ -1,0 +1,15 @@
+আমি Rpill v0.18.9 self-contained verified source ZIP attach করেছি। আগের conversation তোমার কাছে নেই ধরে কাজ কর।
+
+কোনো edit বা সিদ্ধান্তের আগে ZIP extract করে সম্পূর্ণভাবে নিচের ফাইলগুলো পড়বে:
+1. START_HERE_BN.md
+2. MASTER_HANDOFF_BN.md
+3. FINAL_VERIFICATION_REPORT_V0.18.9_BN.md
+4. REMAINING_RUNTIME_WORK_BN.md
+5. PHASED_REPAIR_STATUS_BN.md
+6. README.md
+
+এই ZIP-কেই একমাত্র current baseline ধরবে; কোনো পুরোনো v0.18.6/v0.18.7 archive merge করবে না। `.env.local`, `contracts/.env.sepolia`, সব `.sol`, migrations ও reports ইচ্ছাকৃতভাবে রাখা হয়েছে এবং delete করবে না। এগুলো experimental; real-money production-ready বলে দাবি করবে না।
+
+বর্তমান verified scope: Phase 1–10 source work এবং v0.18.9 portability/documentation repair complete; TypeScript pass; 16/16 automated tests pass; 33-page production build pass; dependency vulnerabilities 0; registry preflight pass; Solidity static/math checks pass; deployment manifest/address consistency pass। Execution Sepolia-only। Eligible finalized trade reward 20 Points, minimum $50 এবং daily cap 10। Creator vesting 20% immediate + 80% over 60 days।
+
+External runtime certification বাকি থাকতে পারে: PostgreSQL migrations/workers, realtime webhook, Foundry runtime suite এবং signed test-wallet end-to-end transactions। এগুলো সত্যি চালানো ছাড়া PASS বলবে না। প্রথমে বর্তমান file status ও requested কাজের impact report করবে, তারপর safe edits করবে এবং শেষে typecheck, tests, build ও archive integrity যাচাই করবে।

@@ -1,0 +1,208 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: dark;
+
+  --rp-color-background: #070708;
+  --rp-color-background-raised: #0a0a0c;
+  --rp-color-surface: #111214;
+  --rp-color-surface-raised: #17181b;
+  --rp-color-surface-hover: #1d1e22;
+  --rp-color-border: rgba(255, 255, 255, 0.085);
+  --rp-color-border-strong: rgba(255, 255, 255, 0.145);
+  --rp-color-text-primary: #f7f7f8;
+  --rp-color-text-secondary: #c8c9ce;
+  --rp-color-text-muted: #8b8e96;
+  --rp-color-primary: #ec454f;
+  --rp-color-primary-strong: #c9343e;
+  --rp-color-secondary: #ff5963;
+  --rp-color-success: #56c88b;
+  --rp-color-warning: #e1b55b;
+  --rp-color-danger: #ff6971;
+
+  --rp-page-gutter-mobile: 0.75rem;
+  --rp-page-gutter-tablet: 1.05rem;
+  --rp-page-gutter-desktop: 1.625rem;
+  --rp-page-gutter-wide: 2rem;
+  --rp-max-content-width: 91.25rem;
+  --rp-sidebar-width: 16.125rem;
+  --rp-ticker-height: 2.125rem;
+  --rp-header-min-height: 4.25rem;
+  --rp-bottom-nav-height: 4.5rem;
+  --rp-control-compact-height: 2.5rem;
+  --rp-control-standard-height: 2.75rem;
+  --rp-input-height: 2.75rem;
+  --rp-radius-card: 0.875rem;
+  --rp-radius-control: 0.625rem;
+  --rp-radius-small: 0.5rem;
+  --rp-radius-modal: 1rem;
+  --rp-touch-target: 2.75rem;
+
+  --rp-shadow-raised: 0 1px 1px rgba(255, 255, 255, 0.025) inset, 0 18px 48px rgba(0, 0, 0, 0.34);
+  --rp-shadow-card: 0 1px 0 rgba(255, 255, 255, 0.025) inset, 0 10px 30px rgba(0, 0, 0, 0.24);
+  --rp-focus-ring: 0 0 0 3px rgba(236, 69, 79, 0.16);
+}
+
+@theme inline {
+  --color-background: var(--rp-color-background);
+  --color-background-raised: var(--rp-color-background-raised);
+  --color-surface: var(--rp-color-surface);
+  --color-surface-raised: var(--rp-color-surface-raised);
+  --color-surface-hover: var(--rp-color-surface-hover);
+  --color-border: var(--rp-color-border);
+  --color-border-strong: var(--rp-color-border-strong);
+  --color-text-primary: var(--rp-color-text-primary);
+  --color-text-secondary: var(--rp-color-text-secondary);
+  --color-text-muted: var(--rp-color-text-muted);
+  --color-primary: var(--rp-color-primary);
+  --color-primary-strong: var(--rp-color-primary-strong);
+  --color-secondary: var(--rp-color-secondary);
+  --color-success: var(--rp-color-success);
+  --color-warning: var(--rp-color-warning);
+  --color-danger: var(--rp-color-danger);
+
+  --radius-card: var(--rp-radius-card);
+  --radius-control: var(--rp-radius-control);
+  --radius-small: var(--rp-radius-small);
+  --radius-modal: var(--rp-radius-modal);
+
+  --breakpoint-*: initial;
+  --breakpoint-sm: 40rem;
+  --breakpoint-lg: 64rem;
+  --breakpoint-xl: 90rem;
+}
+
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    min-width: 20rem;
+    background: var(--rp-color-background);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    overflow-x: hidden;
+    background:
+      radial-gradient(circle at 74% -12%, rgba(236, 69, 79, 0.055), transparent 32rem),
+      radial-gradient(circle at 18% 115%, rgba(101, 74, 255, 0.03), transparent 34rem),
+      var(--rp-color-background);
+    color: var(--rp-color-text-primary);
+    font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-size: 0.875rem;
+    line-height: 1.55;
+    letter-spacing: -0.005em;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    opacity: 0.2;
+    background-image:
+      linear-gradient(rgba(255, 255, 255, 0.014) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.014) 1px, transparent 1px);
+    background-size: 64px 64px;
+    mask-image: linear-gradient(to bottom, #000, transparent 78%);
+  }
+
+  button,
+  input,
+  textarea,
+  select {
+    font: inherit;
+  }
+
+  button,
+  [role="button"],
+  input,
+  textarea,
+  select,
+  a {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--rp-color-secondary);
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background: rgba(236, 69, 79, 0.24);
+    color: var(--rp-color-text-primary);
+  }
+
+  ::-webkit-scrollbar {
+    width: 0.625rem;
+    height: 0.625rem;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    border: 0.1875rem solid transparent;
+    border-radius: 999px;
+    background-clip: padding-box;
+    background-color: #303137;
+  }
+}
+
+@layer components {
+  .rp-panel {
+    border: 1px solid var(--rp-color-border);
+    border-radius: var(--rp-radius-card);
+    background: linear-gradient(180deg, rgba(19, 20, 23, 0.98), rgba(15, 16, 18, 0.98));
+    box-shadow: var(--rp-shadow-card);
+  }
+
+  .rp-control {
+    min-height: var(--rp-control-standard-height);
+    border: 1px solid var(--rp-color-border);
+    border-radius: var(--rp-radius-control);
+    background: linear-gradient(180deg, #1d1e22, #17181b);
+    color: var(--rp-color-text-primary);
+    box-shadow: 0 1px 0 rgba(255, 255, 255, 0.045) inset, 0 5px 14px rgba(0, 0, 0, 0.16);
+  }
+
+  .rp-control:hover {
+    border-color: var(--rp-color-border-strong);
+    background: linear-gradient(180deg, #232429, #1b1c20);
+  }
+
+  .rp-primary-button {
+    min-height: var(--rp-control-standard-height);
+    border: 1px solid rgba(236, 69, 79, 0.78);
+    border-radius: var(--rp-radius-control);
+    background: linear-gradient(180deg, var(--rp-color-secondary), var(--rp-color-primary));
+    color: #fff;
+    box-shadow: 0 1px 0 rgba(255, 255, 255, 0.2) inset, 0 8px 22px rgba(236, 69, 79, 0.22);
+  }
+
+  .rp-primary-button:hover {
+    background: linear-gradient(180deg, var(--rp-color-secondary), var(--rp-color-primary-strong));
+  }
+
+  .rp-page-heading {
+    font-size: clamp(1.875rem, 3.3vw, 2.625rem);
+    font-weight: 650;
+    line-height: 1.05;
+    letter-spacing: -0.048em;
+  }
+
+  .rp-eyebrow {
+    color: var(--rp-color-secondary);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.625rem;
+    font-weight: 700;
+    letter-spacing: 0.115em;
+    text-transform: uppercase;
+  }
+}

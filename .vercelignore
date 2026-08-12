@@ -1,0 +1,10 @@
+.env
+.env.local
+.env.*.local
+contracts/.env.sepolia
+node_modules
+.next
+coverage
+contracts/cache
+contracts/out
+*.log

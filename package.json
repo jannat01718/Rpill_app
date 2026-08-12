@@ -1,0 +1,71 @@
+{
+  "name": "rpill-rebuild",
+  "version": "0.18.9",
+  "private": true,
+  "scripts": {
+    "easy": "node scripts/easy-run.mjs",
+    "setup": "npm install --legacy-peer-deps --no-audit",
+    "registry:check": "node scripts/verify-registry.mjs",
+    "install:fresh": "node scripts/fresh-install.mjs",
+    "dev": "next dev --webpack",
+    "dev:webpack": "next dev --webpack",
+    "build": "next build --webpack",
+    "build:webpack": "next build --webpack",
+    "start": "next start",
+    "typecheck": "tsc --noEmit",
+    "test": "node --import tsx --test tests/**/*.test.ts",
+    "db:migrate": "node --import tsx scripts/migrate.ts",
+    "db:status": "node --import tsx scripts/migration-status.ts",
+    "worker:indexer": "node --import tsx scripts/run-indexer-worker.ts",
+    "worker:outbox": "node --import tsx scripts/run-outbox-worker.ts",
+    "worker:receipts": "node --import tsx scripts/run-receipt-worker.ts",
+    "release:preflight": "node --import tsx scripts/production-preflight.ts",
+    "experiment:preflight": "node --import tsx scripts/experiment-preflight.ts",
+    "contracts:verify:sepolia": "node scripts/verify-sepolia-deployment.mjs",
+    "release:verify": "npm run registry:check && npm run typecheck && npm run build:webpack && npm run release:preflight",
+    "dev:turbo": "next dev",
+    "build:turbo": "next build",
+    "check": "npm run typecheck && npm run build",
+    "security:audit": "npm audit --omit=dev",
+    "security:tree": "npm ls @x402/core @x402/evm @x402/svm @base-org/account @coinbase/cdp-sdk axios @hono/node-server postcss sharp @walletconnect/ethereum-provider @wagmi/connectors wagmi",
+    "hosted:preflight": "node --import tsx scripts/hosted-backend-preflight.ts"
+  },
+  "dependencies": {
+    "next": "16.2.12",
+    "react": "19.2.8",
+    "react-dom": "19.2.8",
+    "@tanstack/react-query": "5.101.4",
+    "viem": "2.55.8",
+    "wagmi": "3.7.1",
+    "pg": "8.16.3",
+    "accounts": "~0.14.0",
+    "@walletconnect/ethereum-provider": "2.23.10",
+    "@base-org/account": "2.5.7",
+    "@x402/core": "2.20.0",
+    "@x402/evm": "2.20.0",
+    "@x402/svm": "2.20.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "4.3.3",
+    "@types/node": "^22.15.0",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "tailwindcss": "4.3.3",
+    "typescript": "^5.8.3",
+    "@types/pg": "8.15.5",
+    "tsx": "4.20.5"
+  },
+  "engines": {
+    "node": ">=20.9.0",
+    "npm": ">=10.0.0"
+  },
+  "packageManager": "npm@11",
+  "overrides": {
+    "@wagmi/core": "3.6.4",
+    "@base-org/account": "2.5.7",
+    "axios": "1.18.0",
+    "@hono/node-server": "2.0.12",
+    "postcss": "8.5.23",
+    "sharp": "0.35.3"
+  }
+}

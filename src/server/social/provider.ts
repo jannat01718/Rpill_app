@@ -1,0 +1,6 @@
+import { pathToFileURL } from "node:url";
+import { BackendUnavailableError } from "@/server/api/errors";
+import type { SocialVerificationModule, SocialVerificationProvider } from "./types";
+import { resolveConfiguredModulePath } from "@/server/config/modulePath";
+let cached:SocialVerificationProvider|null|undefined;
+export async function getSocialVerificationProvider():Promise<SocialVerificationProvider>{if(cached)return cached;if(cached===null)throw new BackendUnavailableError("social verification provider");const path=process.env.RPILL_SOCIAL_VERIFICATION_MODULE?.trim();if(!path){cached=null;throw new BackendUnavailableError("social verification provider");}const mod=await import(/* webpackIgnore: true */ pathToFileURL(resolveConfiguredModulePath(path,"RPILL_SOCIAL_VERIFICATION_MODULE")).href) as Partial<SocialVerificationModule>;if(typeof mod.createSocialVerificationProvider!=="function"){cached=null;throw new Error("RPILL_SOCIAL_VERIFICATION_MODULE must export createSocialVerificationProvider().");}cached=await mod.createSocialVerificationProvider();if(!cached||typeof cached.verify!=="function"){cached=null;throw new Error("Social verification provider must implement verify().");}return cached;}

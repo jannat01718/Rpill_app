@@ -1,0 +1,4 @@
+Base archive: rpill-full-ui-repaired-v0.18.9-verified-self-contained-handoff.zip
+SHA256: 2919e314d9396fbd19a7f84cb235b78fbeb18bc647abefbc216ea7f1c79fb4cb
+Deployment patch date: 2026-08-12
+Purpose: Supabase Free + Vercel Hobby Sepolia/test hosting adaptation.

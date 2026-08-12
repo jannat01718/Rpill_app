@@ -1,0 +1,3 @@
+import { Badge, Card } from "@/components/ui";
+import type { ServiceHealth } from "../types";
+export function SystemHealth({items}:{items:ServiceHealth[]}){return <div className="grid min-w-0 gap-3 sm:grid-cols-2 xl:grid-cols-3">{items.map(item=><Card key={item.id} className="p-4 sm:p-5"><div className="flex items-start justify-between gap-3"><p className="text-sm font-semibold text-text-primary">{item.service}</p><Badge tone={item.status==="healthy"?"success":item.status==="degraded"?"warning":"danger"}>{item.status}</Badge></div><p className="mt-3 text-xs text-text-secondary">{item.detail}</p>{typeof item.latencyMs==="number"?<p className="mt-2 text-xs font-semibold text-text-primary">{item.latencyMs} ms</p>:null}</Card>)}</div>}

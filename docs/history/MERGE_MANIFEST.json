@@ -1,0 +1,102 @@
+{
+  "mergeVersion": 1,
+  "createdUtc": "2026-08-10T20:51:22.703128+00:00",
+  "base": "rpill-UI-AUDITED-rewards-side-buttons-before-sepolia.zip",
+  "stage6": "rpill-production-smart-contract-stage6-uniswap-v3.zip",
+  "baseFileCount": 455,
+  "baseExistingFilesChanged": [],
+  "filesAdded": [
+    "BUILD_FIX_REPORT.md",
+    "DIRECT_TYPECHECK_FIX_REPORT.md",
+    "PRODUCTION_HANDOFF.md",
+    "RPILL_STAGE4_CONTRACT_TEST_COVERAGE_MATRIX.md",
+    "SMART_CONTRACT_PROGRESS.md",
+    "SMART_CONTRACT_STAGE2_REPORT.md",
+    "SMART_CONTRACT_STAGE3_REPORT.md",
+    "SMART_CONTRACT_STAGE4_REPORT.md",
+    "SMART_CONTRACT_STAGE5_REPORT.md",
+    "SMART_CONTRACT_STAGE6_REPORT.md",
+    "VALIDATION_REPORT.md",
+    "contracts/deployments/sepolia-recovered-candidates.json",
+    "docs/audit/STAGE6_AUDIT_INDEX.md",
+    "docs/deployment/SEPOLIA_ADDRESS_RECOVERY.md"
+  ],
+  "stage6Reports": [
+    {
+      "file": "BUILD_FIX_REPORT.md",
+      "sha256": "680091b48d13bf920d9e622ac0c3230c7ef1e9c67f29684400e06a0aaafdd6f1",
+      "exactCopy": true
+    },
+    {
+      "file": "DIRECT_TYPECHECK_FIX_REPORT.md",
+      "sha256": "7f9e1aaab2ec39e6eceb1baee975f714e89824bba07a6db9f9e61f3ffa516726",
+      "exactCopy": true
+    },
+    {
+      "file": "RPILL_STAGE4_CONTRACT_TEST_COVERAGE_MATRIX.md",
+      "sha256": "0299b9db5fa59bbda9b30a68d6771e74a0228f461835cfa1a892cca33ac0d6ce",
+      "exactCopy": true
+    },
+    {
+      "file": "SMART_CONTRACT_PROGRESS.md",
+      "sha256": "3d6624ad401b3209797e49867656f33bae155142edfead9c6ad46baae9d984c7",
+      "exactCopy": true
+    },
+    {
+      "file": "SMART_CONTRACT_STAGE2_REPORT.md",
+      "sha256": "3a7e18bfaac7bf02dceece16b71170203c7cb6a37cb9bfcc2187c33b1e2ccad4",
+      "exactCopy": true
+    },
+    {
+      "file": "SMART_CONTRACT_STAGE3_REPORT.md",
+      "sha256": "2675ad085b68a1812e1d455360b952216fad96da1410f4e3ca03bdf8e025e60f",
+      "exactCopy": true
+    },
+    {
+      "file": "SMART_CONTRACT_STAGE4_REPORT.md",
+      "sha256": "96ce70ab37b778a597fc2ac64fd7013dbf3adca667e35cb2628680e09a222cb7",
+      "exactCopy": true
+    },
+    {
+      "file": "SMART_CONTRACT_STAGE5_REPORT.md",
+      "sha256": "2a99fc50adb3dbb6ded422e23c02d003f37701c266fb59b395012f777f352ed4",
+      "exactCopy": true
+    },
+    {
+      "file": "SMART_CONTRACT_STAGE6_REPORT.md",
+      "sha256": "6cb66599ee7fb4f432d5a9518168968604ab3f2a132644e2bdfad5b4a9f1664d",
+      "exactCopy": true
+    }
+  ],
+  "contractSnapshot": {
+    "fileCount": 50,
+    "byteForByteIdenticalBetweenBaseAndStage6": true,
+    "originalFilesPreservedInMerged": true
+  },
+  "validation": {
+    "jsonParse": "PASS",
+    "typescriptSyntax": {
+      "status": "PASS",
+      "files": 364,
+      "errors": 0
+    },
+    "localAliasImports": {
+      "status": "PASS",
+      "importsChecked": 580,
+      "missing": 0
+    },
+    "shellPythonSyntax": "PASS",
+    "stage4StaticAudit": {
+      "status": "PASS",
+      "solidityFilesChecked": 32,
+      "staticErrors": 0
+    },
+    "mathInvariants": "PASS",
+    "forgeSuiteRerun": "NOT_RUN_FORGE_UNAVAILABLE"
+  },
+  "sepoliaRecoveredCandidates": {
+    "active": false,
+    "file": "contracts/deployments/sepolia-recovered-candidates.json"
+  },
+  "productionStatus": "WORKING_BASE_NOT_MAINNET_ATTESTATION"
+}
